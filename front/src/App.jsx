@@ -1,6 +1,7 @@
 import "./App.css";
 import { useEffect, useState } from "react";
 import EntryList from "./components/EntryList";
+import Words from "./components/Words";
 
 function App() {
   const [words, setwords] = useState([]);
@@ -15,8 +16,8 @@ function App() {
 
   return (
     <div className="App">
+      <Words words={words} />
       <EntryList />
-      <p>単語: {words.length}件</p>
     </div>
   );
 }
