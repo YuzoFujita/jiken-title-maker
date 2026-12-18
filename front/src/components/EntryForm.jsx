@@ -3,11 +3,17 @@ import Words from "./Words";
 
 export default function EntryForm({ words }) {
   const [selected, setSelected] = useState([]);
+  const [penname, setPenname] = useState("");
   const addWord = (wordObj) => {
     setSelected([...selected, wordObj]);
   };
   return (
     <div>
+      <input
+        placeholder="ペンネーム入力"
+        value={penname}
+        onChange={(e) => setPenname(e.target.value)}
+      />
       {selected.map((item, i) => (
         <span key={i}>{item.word}</span>
       ))}
