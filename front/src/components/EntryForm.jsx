@@ -10,6 +10,7 @@ export default function EntryForm({ words }) {
   return (
     <div>
       <input
+        maxLength={20}
         placeholder="ペンネーム入力"
         value={penname}
         onChange={(e) => setPenname(e.target.value)}
