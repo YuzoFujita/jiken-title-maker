@@ -1,16 +1,24 @@
 import "./App.css";
 import { useEffect, useState } from "react";
+import EntryList from "./components/EntryList";
 
 function App() {
-  const [message, setMessage] = useState();
-
+  const [words, setwords] = useState([]);
   useEffect(() => {
-    fetch("/api")
-      .then((res) => res.text())
-      .then((data) => setMessage(data));
+    const getWords = async () => {
+      const res = await fetch("/api/words");
+      const data = await res.json();
+      setwords(data);
+    };
+    getWords();
   }, []);
 
-  return <div className="App">Message from the backend: {message}</div>;
+  return (
+    <div className="App">
+      <EntryList />
+      <p>単語: {words.length}件</p>
+    </div>
+  );
 }
 
 export default App;
