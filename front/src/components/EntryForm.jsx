@@ -8,6 +8,9 @@ export default function EntryForm({ words }) {
   };
   return (
     <div>
+      {selected.map((item, i) => (
+        <span key={i}>{item.word}</span>
+      ))}
       <Words words={words} onSelect={addWord} />
       <p>選択中: {selected.length}個</p>
     </div>
