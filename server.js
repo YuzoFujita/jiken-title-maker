@@ -17,7 +17,24 @@ app.get("/api/words", async (req, res) => {
 //最新投稿を取得する
 app.get("/api/entries", async (req, res) => {
   const entries = await db("entries").orderBy("id", "desc").limit(100);
-  res.json(entries);
+  const ids = entries.map((item) => item.id);
+  const rows = await db("entry_words")
+    .join("words", "entry_words.word_id", "words.id")
+    .whereIn("entry_words.entry_id", ids)
+    .orderBy("entry_words.position")
+    .select("entry_words.entry_id", "words.word");
+  const wordsByEntry = {};
+  for (const row of rows) {
+    if (!wordsByEntry[row.entry_id]) {
+      wordsByEntry[row.entry_id] = [];
+    }
+    wordsByEntry[row.entry_id].push(row.word);
+  }
+  const result = entries.map((item) => ({
+    ...item,
+    title: wordsByEntry[item.id].join(""),
+  }));
+  res.json(result);
 });
 
 //入力した内容を投稿する
