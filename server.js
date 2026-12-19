@@ -14,6 +14,12 @@ app.get("/api/words", async (req, res) => {
   res.json(words);
 });
 
+//最新投稿を取得する
+app.get("/api/entries", async (req, res) => {
+  const entries = await db("entries").orderBy("id", "desc").limit(100);
+  res.json(entries);
+});
+
 //入力した内容を投稿する
 app.post("/api/entries", async (req, res) => {
   const { pen_name, word_ids } = req.body;
