@@ -30,7 +30,11 @@ function App() {
         {!isOpen ? "新しい事件を作成する✍" : "投稿一覧に戻る🔙"}
       </button>
       {isOpen ? (
-        <EntryForm words={words} getEntries={getEntries} />
+        <EntryForm
+          words={words}
+          getEntries={getEntries}
+          setIsOpen={setIsOpen}
+        />
       ) : (
         <EntryList entries={entries} getEntries={getEntries} />
       )}
