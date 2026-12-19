@@ -7,6 +7,9 @@ export default function EntryForm({ words, getEntries, setIsOpen }) {
   const addWord = (wordObj) => {
     setSelected([...selected, wordObj]);
   };
+  const delWord = () => {
+    setSelected(selected.slice(0, -1));
+  };
   const handleSubmit = async () => {
     const word_ids = selected.map((item) => item.id);
     const res = await fetch("/api/entries", {
@@ -32,6 +35,9 @@ export default function EntryForm({ words, getEntries, setIsOpen }) {
           ? "単語を選んでタイトルを作ろう"
           : selected.map((item, i) => <span key={i}>{item.word}</span>)}
       </div>
+      <div className="preview-actions">
+        <button onClick={delWord}>ひとつ戻る</button>
+      </div>
       <div className="form-row">
         <input
           maxLength={20}
@@ -42,7 +48,6 @@ export default function EntryForm({ words, getEntries, setIsOpen }) {
         <button onClick={handleSubmit}>投稿する</button>
       </div>
       <Words words={words} onSelect={addWord} />
-      <p>選択中: {selected.length}個</p>
     </div>
   );
 }

@@ -28,6 +28,12 @@ function App() {
     <div className="App">
       <header className="app-header">
         <h1>某探偵風 事件メーカー</h1>
+        <div className="header-notice">
+          <p>非公式ファンツール</p>
+          <p className="header-notice-sub">
+            実在の人物名・個人情報は入力しないでください
+          </p>
+        </div>
       </header>
       <button className="toggle-button" onClick={() => setIsOpen(!isOpen)}>
         {!isOpen ? "新しい事件を作成する✍" : "投稿一覧に戻る🔙"}

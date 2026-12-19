@@ -11,7 +11,7 @@ export default function Words({ words, onSelect }) {
   const uniqueEpisodes = [...new Set(episodes)];
 
   return (
-    <div>
+    <div className="words-area">
       <p>頻出</p>
       {common.map((wordObj) => (
         <Word key={wordObj.id} wordObj={wordObj} onSelect={onSelect} />
@@ -20,6 +20,7 @@ export default function Words({ words, onSelect }) {
       {particle.map((wordObj) => (
         <Word key={wordObj.id} wordObj={wordObj} onSelect={onSelect} />
       ))}
+      <p>年から探す</p>
       <select
         value={selectedYear}
         onChange={(e) => setSelectedYear(Number(e.target.value))}
