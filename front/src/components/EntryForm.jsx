@@ -7,6 +7,16 @@ export default function EntryForm({ words }) {
   const addWord = (wordObj) => {
     setSelected([...selected, wordObj]);
   };
+  const handleSubmit = async () => {
+    const word_ids = selected.map((item) => item.id);
+    const res = await fetch("/api/entries", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pen_name: penname, word_ids }),
+    });
+    console.log(res.status);
+  };
+
   return (
     <div>
       <input
@@ -15,6 +25,7 @@ export default function EntryForm({ words }) {
         value={penname}
         onChange={(e) => setPenname(e.target.value)}
       />
+      <button onClick={handleSubmit}>投稿する</button>
       {selected.map((item, i) => (
         <span key={i}>{item.word}</span>
       ))}
