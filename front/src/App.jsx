@@ -26,7 +26,10 @@ function App() {
 
   return (
     <div className="App">
-      <button onClick={() => setIsOpen(!isOpen)}>
+      <header className="app-header">
+        <h1>某探偵風 事件メーカー</h1>
+      </header>
+      <button className="toggle-button" onClick={() => setIsOpen(!isOpen)}>
         {!isOpen ? "新しい事件を作成する✍" : "投稿一覧に戻る🔙"}
       </button>
       {isOpen ? (
