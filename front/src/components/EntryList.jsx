@@ -1,5 +1,3 @@
-import { useState, useEffect } from "react";
-
 export default function EntryList({ entries, getEntries }) {
   return (
     <div>
@@ -20,13 +18,27 @@ function Entry({ entry, getEntries }) {
     }
   };
   return (
-    <div>
-      <p>{entry.title}</p>
-      <p>{entry.pen_name}</p>
-      <p>{new Date(entry.posted_at).toLocaleString("ja-JP")}</p>
-      <>
-        <button onClick={() => handleLike()}>💕</button>({entry.likes})
-      </>
+    <div className="entry-card">
+      <div className="entry-head">
+        <p>{entry.pen_name}</p>
+      </div>
+      <div className="entry-title">
+        <p>{entry.title}</p>
+      </div>
+      <div className="entry-foot">
+        <span>
+          {new Date(entry.posted_at).toLocaleString("ja-JP", {
+            year: "numeric",
+            month: "numeric",
+            day: "numeric",
+            hour: "numeric",
+            minute: "numeric",
+          })}
+        </span>
+        <span>
+          <button onClick={() => handleLike()}>💕 {entry.likes}</button>
+        </span>
+      </div>
     </div>
   );
 }
