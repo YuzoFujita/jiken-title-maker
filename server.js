@@ -84,6 +84,26 @@ app.post("/api/entries", async (req, res) => {
   }
 });
 
+//いいね機能
+app.patch("/api/entries/:id/like", async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id)) {
+    return res.status(400).json({ message: "your request is bad" });
+  }
+  try {
+    const target = await db("entries").where("id", id);
+    if (target.length === 0) {
+      return res.status(404).json({ message: "your request_id is not exist" });
+    }
+    //DBへ追加
+    await db("entries").where("id", id).increment("likes", 1);
+    res.sendStatus(200);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "server error" });
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

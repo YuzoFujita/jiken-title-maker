@@ -32,7 +32,7 @@ function App() {
       {isOpen ? (
         <EntryForm words={words} getEntries={getEntries} />
       ) : (
-        <EntryList entries={entries} />
+        <EntryList entries={entries} getEntries={getEntries} />
       )}
     </div>
   );
