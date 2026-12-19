@@ -32,13 +32,33 @@ app.post("/api/entries", async (req, res) => {
   if (!word_ids.every((item) => Number.isInteger(item))) {
     return res.status(400).json({ message: "your entry is bad" });
   }
-  const rows = await db("words").whereIn("id", word_ids);
-  if (rows.length !== new Set(word_ids).size) {
-    return res.status(400).json({ message: "your entry is bad" });
+  try {
+    const rows = await db("words").whereIn("id", word_ids);
+    if (rows.length !== new Set(word_ids).size) {
+      return res.status(400).json({ message: "your entry is bad" });
+    }
+    //DBへ追加
+    const entry = await db.transaction(async (trx) => {
+      //entriesへの追加
+      const [entries] = await trx("entries")
+        .insert({ pen_name })
+        .returning("*");
+      //entry_wordsへのデータ準備
+      const rows = word_ids.map((word_id, i) => ({
+        entry_id: entries.id,
+        word_id: word_ids[i],
+        position: i,
+      }));
+      //entry_wordsへの追加
+      await trx("entry_words").insert(rows);
+      //entriesを外に出す
+      return entries;
+    });
+    res.status(201).json(entry);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "server error" });
   }
-  await db.transaction(async (trx) => {
-    const [entries] = await trx("entries").insert({ pen_name }).returning("*");
-  });
 });
 
 app.listen(PORT, () => {
