@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Words from "./Words";
 
-export default function EntryForm({ words }) {
+export default function EntryForm({ words, getEntries }) {
   const [selected, setSelected] = useState([]);
   const [penname, setPenname] = useState("");
   const addWord = (wordObj) => {
@@ -18,6 +18,7 @@ export default function EntryForm({ words }) {
       setSelected([]);
       setPenname("");
       alert("投稿しました👌");
+      getEntries();
     } else {
       alert("投稿に失敗しました💦");
     }

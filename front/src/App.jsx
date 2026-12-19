@@ -5,6 +5,13 @@ import EntryForm from "./components/EntryForm";
 
 function App() {
   const [words, setwords] = useState([]);
+  const [entries, setEntries] = useState([]);
+  const [isOpen, setIsOpen] = useState(false);
+  const getEntries = async () => {
+    const res = await fetch("/api/entries");
+    const data = await res.json();
+    setEntries(data);
+  };
   useEffect(() => {
     const getWords = async () => {
       const res = await fetch("/api/words");
@@ -13,11 +20,20 @@ function App() {
     };
     getWords();
   }, []);
+  useEffect(() => {
+    getEntries();
+  }, []);
 
   return (
     <div className="App">
-      <EntryForm words={words} />
-      <EntryList />
+      <button onClick={() => setIsOpen(!isOpen)}>
+        {!isOpen ? "新しい事件を作成する✍" : "投稿一覧に戻る🔙"}
+      </button>
+      {isOpen ? (
+        <EntryForm words={words} getEntries={getEntries} />
+      ) : (
+        <EntryList entries={entries} />
+      )}
     </div>
   );
 }
