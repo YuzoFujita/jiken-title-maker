@@ -14,7 +14,13 @@ export default function EntryForm({ words }) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ pen_name: penname, word_ids }),
     });
-    console.log(res.status);
+    if (res.ok) {
+      setSelected([]);
+      setPenname("");
+      alert("投稿しました👌");
+    } else {
+      alert("投稿に失敗しました💦");
+    }
   };
 
   return (
