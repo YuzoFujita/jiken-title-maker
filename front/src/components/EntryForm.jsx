@@ -27,16 +27,20 @@ export default function EntryForm({ words, getEntries, setIsOpen }) {
 
   return (
     <div>
-      <input
-        maxLength={20}
-        placeholder="ペンネーム入力"
-        value={penname}
-        onChange={(e) => setPenname(e.target.value)}
-      />
-      <button onClick={handleSubmit}>投稿する</button>
-      {selected.map((item, i) => (
-        <span key={i}>{item.word}</span>
-      ))}
+      <div className="title-preview">
+        {selected.length === 0
+          ? "単語を選んでタイトルを作ろう"
+          : selected.map((item, i) => <span key={i}>{item.word}</span>)}
+      </div>
+      <div className="form-row">
+        <input
+          maxLength={20}
+          placeholder="ペンネーム入力"
+          value={penname}
+          onChange={(e) => setPenname(e.target.value)}
+        />
+        <button onClick={handleSubmit}>投稿する</button>
+      </div>
       <Words words={words} onSelect={addWord} />
       <p>選択中: {selected.length}個</p>
     </div>
