@@ -370,3 +370,10 @@ body {
   background-color: #3b2f22;
   color: #ffffff;
 }
+
+.sticky-area {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #f1e6d0;
+}

@@ -30,13 +30,17 @@ export default function EntryForm({ words, getEntries, setIsOpen }) {
 
   return (
     <div>
-      <div className="title-preview">
-        {selected.length === 0
-          ? "単語を選んでタイトルを作ろう"
-          : selected.map((item, i) => <span key={i}>{item.word}</span>)}
-      </div>
-      <div className="preview-actions">
-        <button onClick={delWord}>ひとつ戻る</button>
+      <div className="sticky-area">
+        <div className="title-preview">
+          {selected.length === 0
+            ? "単語を選んでタイトルを作ろう"
+            : selected.map((item, i) => <span key={i}>{item.word}</span>)}
+        </div>
+        <div className="preview-actions">
+          <button id="backWord" onClick={delWord}>
+            ひとつ戻る
+          </button>
+        </div>
       </div>
       <div className="form-row">
         <input
