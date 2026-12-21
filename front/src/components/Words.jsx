@@ -9,6 +9,10 @@ export default function Words({ words, onSelect }) {
   const yearWords = words.filter((item) => item.year === selectedYear);
   const episodes = yearWords.map((item) => item.episode);
   const uniqueEpisodes = [...new Set(episodes)];
+  const [inputWord, setInputWord] = useState("");
+  const searchResults = words.filter((item) =>
+    inputWord && item.year !== null ? item.word.includes(inputWord) : false,
+  );
 
   return (
     <div className="words-area">
@@ -21,6 +25,26 @@ export default function Words({ words, onSelect }) {
         <Word key={wordObj.id} wordObj={wordObj} onSelect={onSelect} />
       ))}
       <p>年から探す</p>
+      <div className="search-actions">
+        <input
+          placeholder="単語検索"
+          value={inputWord}
+          onChange={(e) => setInputWord(e.target.value)}
+          type="search"
+          id="site-search"
+          name="q"
+        />
+        <div className="result-window">
+          {searchResults.map((item) => (
+            <div
+              key={item.id}
+            >{`${item.word}: ${item.year}年 ${item.episode}話`}</div>
+          ))}
+          {inputWord && searchResults.length === 0 && (
+            <p>年別の一覧には、見つかりません</p>
+          )}
+        </div>
+      </div>
       <select
         value={selectedYear}
         onChange={(e) => setSelectedYear(Number(e.target.value))}

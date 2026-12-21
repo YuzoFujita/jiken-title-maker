@@ -377,3 +377,8 @@ body {
   z-index: 10;
   background-color: #f1e6d0;
 }
+
+.result-window {
+  max-height: 100px;
+  overflow-y: auto;
+}
